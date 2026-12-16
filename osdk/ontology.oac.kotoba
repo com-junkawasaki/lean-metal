@@ -1,0 +1,136 @@
+; Pure Kotoba S-form Companion Ontology for com-junkawasaki/lean-metal
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology com.junkawasaki.leanmetalwitness.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
+  (:authority "com-junkawasaki/lean-metal")
+  (:iri-base "https://itonami.cloud/ns/lean-metal-witness#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
+
+  (class :lean-metal-witness/MetalWitnessRequest
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :lean-metal-witness/requestId)
+    (:required [:lean-metal-witness/requestId :lean-metal-witness/searchBound :lean-metal-witness/targetValue :lean-metal-witness/dispatchTimestamp :lean-metal-witness/acceleratorPath :lean-metal-witness/tacticId])
+    (:invariant "Every CandidateWitness with isTrusted=true must have a corresponding ProofTerm with kernelChecked=true.")
+    (:meaning "Enforces that no accelerator output enters the proof pipeline without passing through norm_num and kernel verification."))
+
+  (class :lean-metal-witness/CandidateWitness
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :lean-metal-witness/witnessId)
+    (:required [:lean-metal-witness/witnessId :lean-metal-witness/candidateValue :lean-metal-witness/isTrusted :lean-metal-witness/generationTimestamp :lean-metal-witness/sourceBackend :lean-metal-witness/requestId])
+    (:invariant "searchBound must be a positive integer and targetValue must be less than searchBound squared.")
+    (:meaning "Constrains the numeric search range dispatched to the accelerator to prevent unbounded computation."))
+
+  (class :lean-metal-witness/ProofTerm
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :lean-metal-witness/proofId)
+    (:required [:lean-metal-witness/proofId :lean-metal-witness/termExpression :lean-metal-witness/kernelChecked :lean-metal-witness/verificationTimestamp :lean-metal-witness/normNumDurationMs :lean-metal-witness/witnessId])
+    (:invariant "A ProofTerm's validity is independent of the NativeHelper that produced its source CandidateWitness.")
+    (:meaning "Allows swapping the accelerator executable (Metal, CUDA, remote) without changing the Lean tactic or proof term."))
+
+  (class :lean-metal-witness/LeanTactic
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :lean-metal-witness/tacticId)
+    (:required [:lean-metal-witness/tacticId :lean-metal-witness/tacticName :lean-metal-witness/modulePath :lean-metal-witness/isActive :lean-metal-witness/lastInvoked])
+    (:invariant "Every RejectionRecord must reference a CandidateWitness that was never marked isTrusted=true.")
+    (:meaning "Guarantees that all malformed or untrusted accelerator outputs are recorded for reproducibility and testing."))
+
+  (class :lean-metal-witness/NativeHelper
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :lean-metal-witness/helperId)
+    (:required [:lean-metal-witness/helperId :lean-metal-witness/executablePath :lean-metal-witness/backendType :lean-metal-witness/isAvailable :lean-metal-witness/registeredTimestamp :lean-metal-witness/requestId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A native accelerator executable (Metal, CUDA, or remote) that generates untrusted witness candidates."))
+
+  (class :lean-metal-witness/RejectionRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :lean-metal-witness/rejectionId)
+    (:required [:lean-metal-witness/rejectionId :lean-metal-witness/rejectionReason :lean-metal-witness/malformedOutput :lean-metal-witness/rejectionTimestamp :lean-metal-witness/testSuiteName :lean-metal-witness/witnessId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An audit entry recording a malformed or untrusted accelerator output that was rejected before kernel verification."))
+
+  (relation :lean-metal-witness/dispatchedWitnessRequest
+    (:from :lean-metal-witness/LeanTactic)
+    (:to :lean-metal-witness/MetalWitnessRequest)
+    (:foreign-key :lean-metal-witness/tacticId))
+
+  (relation :lean-metal-witness/returnedCandidate
+    (:from :lean-metal-witness/MetalWitnessRequest)
+    (:to :lean-metal-witness/CandidateWitness)
+    (:foreign-key :lean-metal-witness/requestId))
+
+  (relation :lean-metal-witness/verifiedProofTerm
+    (:from :lean-metal-witness/CandidateWitness)
+    (:to :lean-metal-witness/ProofTerm)
+    (:foreign-key :lean-metal-witness/witnessId))
+
+  (relation :lean-metal-witness/executedByHelper
+    (:from :lean-metal-witness/MetalWitnessRequest)
+    (:to :lean-metal-witness/NativeHelper)
+    (:foreign-key :lean-metal-witness/requestId))
+
+  (relation :lean-metal-witness/rejectedByTest
+    (:from :lean-metal-witness/CandidateWitness)
+    (:to :lean-metal-witness/RejectionRecord)
+    (:foreign-key :lean-metal-witness/witnessId))
+
+  (cross-relation :lean-metal-witness/leanMetalWitnessToRepositoryAnchor
+    (:from :lean-metal-witness/MetalWitnessRequest)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :lean-metal-witness/repositoryAnchorId))
+
+  (cross-relation :lean-metal-witness/leanMetalWitnessToCanonicalParent
+    (:from :lean-metal-witness/MetalWitnessRequest)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :lean-metal-witness/canonicalTargetId))
+
+  (action :lean-metal-witness/dispatch-witness-request
+    (:target :lean-metal-witness/MetalWitnessRequest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new MetalWitnessRequest from Lean tactic search parameters and records the dispatch timestamp."))
+
+  (action :lean-metal-witness/mark-witness-verified
+    (:target :lean-metal-witness/CandidateWitness)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sets isTrusted to true on a CandidateWitness after norm_num and kernel verification succeed."))
+
+  (action :lean-metal-witness/reject-untrusted-output
+    (:target :lean-metal-witness/RejectionRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a rejection when accelerator output is malformed or fails pre-verification checks."))
+
+  (action :lean-metal-witness/register-native-helper
+    (:target :lean-metal-witness/NativeHelper)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new native accelerator executable (Metal, CUDA, or remote) with its backend type and availability status."))
+
+  (action :lean-metal-witness/activate-lean-tactic
+    (:target :lean-metal-witness/LeanTactic)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Enables a Lean tactic definition for use in the current build and updates the lastInvoked timestamp."))
+
+)

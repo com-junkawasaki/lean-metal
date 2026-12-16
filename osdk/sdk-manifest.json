@@ -1,0 +1,94 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.com-junkawasaki-lean-metal-v1",
+  "ontologyApiName": "comJunkawasakiLeanMetal",
+  "ontologySha256": "2a594917dcc448e54f3eb6f16b23cd44458166ecd889eb34b9446f442f82f5c5",
+  "ontologyMetadataSha256": "4da128c62ac5cbb6f1da24c7ddc41ddb36348c4e4fa24e59e79e8542954c5f14",
+  "sdkTreeSha256": "23a7794fdadd75d9cf4bbd50bc53fe856f5ab395fc6ad3912bacfb0380201191",
+  "fileCount": 21,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "5682352ceed300ca6efd20d8454607a1c14d0a59a40269c53a0189c234f1eaad"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "ac2426c1660f65464b9d6b407a7519dabd59b28a035f7fa3dd745351147b89ba"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "4cde1db0a5fa3aac0be712ede3d0a257a64d03a8e3f566d2d12ca0c635b2025e"
+    },
+    {
+      "path": "sdk/ontology/actions/activateLeanTactic.ts",
+      "sha256": "0f43e2032b38ba3241b6db3ae0118293ed31332cdb2407d3f184a4c21d12b339"
+    },
+    {
+      "path": "sdk/ontology/actions/dispatchWitnessRequest.ts",
+      "sha256": "7a998f7e9a6e06e0ca03a8d5af7436b2cd87fda77363b08e9d948f960fa99ecd"
+    },
+    {
+      "path": "sdk/ontology/actions/markWitnessVerified.ts",
+      "sha256": "9828c3f0212e9fb2e9b0055a730c861cedbdead4dca101a1fa79caea14c16c7b"
+    },
+    {
+      "path": "sdk/ontology/actions/registerNativeHelper.ts",
+      "sha256": "081ef6476425276d68a85a14b4583f931966f80f23de2493fa75aece7c5c113a"
+    },
+    {
+      "path": "sdk/ontology/actions/rejectUntrustedOutput.ts",
+      "sha256": "a655682f0dd2b21e18189b3b3e52fe1945158a8a925a037d26f5a5b3b96dd5d0"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "c202edcdeb763778e314a0038bd9689f27f14fffe1fe6156f7a5b5318ed57638"
+    },
+    {
+      "path": "sdk/ontology/objects/CandidateWitness.ts",
+      "sha256": "496915165e6bd9714dd700657146f8a93ebe32c2710dc4c633475c8e30a0601a"
+    },
+    {
+      "path": "sdk/ontology/objects/LeanTactic.ts",
+      "sha256": "0b217327e9e31d027e8499799bb87e5fd8690b6a8fc0704e73699556f120c301"
+    },
+    {
+      "path": "sdk/ontology/objects/MetalWitnessRequest.ts",
+      "sha256": "843e6adf0827afe2dc25a1b5ea0bd0736a43a46b8f7fe9e6154a0272b6083e21"
+    },
+    {
+      "path": "sdk/ontology/objects/NativeHelper.ts",
+      "sha256": "abadc33332b693ef0ff584da7576348062ec5868909e563a06905a62077d091c"
+    },
+    {
+      "path": "sdk/ontology/objects/ProofTerm.ts",
+      "sha256": "8d121ceb421d5b06e9096f37e2a847dd8ec64c344ecd47313d1fb22a2ca30239"
+    },
+    {
+      "path": "sdk/ontology/objects/RejectionRecord.ts",
+      "sha256": "a201a55638115fe41084b6fb4937d27dc0738a32a9be055fb4214cca43968a0a"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "df630aaa12b92bb7401e15a33b51b3f513efe3e5e72c64527013d61aa5e67948"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "7995178a9f839ae222fdd7cfcf31396230eebc6fa159f2d1fcc8a70afd82bb09"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
